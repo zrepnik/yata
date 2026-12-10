@@ -297,6 +297,24 @@
                     <Border Style="{StaticResource Divider}"/>
                     <views:SettingRow Style="{StaticResource Row}">
                         <StackPanel VerticalAlignment="Center" Margin="0,8">
+                            <TextBlock Text="{x:Static y:Strings.Settings_NotchSize}" Style="{StaticResource Label}"/>
+                            <TextBlock Text="{x:Static y:Strings.Settings_NotchSizeHint}" Style="{StaticResource Hint}"/>
+                        </StackPanel>
+                        <views:Stepper HorizontalAlignment="Right" Minimum="50" Maximum="100" Step="5" Suffix=" %"
+                                       Value="{Binding Settings.NotchSizePercent}"/>
+                    </views:SettingRow>
+                    <Border Style="{StaticResource Divider}"/>
+                    <views:SettingRow Style="{StaticResource Row}">
+                        <StackPanel VerticalAlignment="Center" Margin="0,8">
+                            <TextBlock Text="{x:Static y:Strings.Settings_ExpandedSize}" Style="{StaticResource Label}"/>
+                            <TextBlock Text="{x:Static y:Strings.Settings_ExpandedSizeHint}" Style="{StaticResource Hint}"/>
+                        </StackPanel>
+                        <views:Stepper HorizontalAlignment="Right" Minimum="50" Maximum="100" Step="5" Suffix=" %"
+                                       Value="{Binding Settings.ExpandedSizePercent}"/>
+                    </views:SettingRow>
+                    <Border Style="{StaticResource Divider}"/>
+                    <views:SettingRow Style="{StaticResource Row}">
+                        <StackPanel VerticalAlignment="Center" Margin="0,8">
                             <TextBlock Text="{x:Static y:Strings.Settings_ResponsiveHover}" Style="{StaticResource Label}"/>
                             <TextBlock Text="{x:Static y:Strings.Settings_ResponsiveHoverHint}" Style="{StaticResource Hint}"/>
                         </StackPanel>

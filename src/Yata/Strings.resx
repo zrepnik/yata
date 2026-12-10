@@ -45,6 +45,10 @@
   <data name="Settings_HideFromCapture" xml:space="preserve"><value>Hide from recordings and screen sharing</value></data>
   <data name="Settings_HideFromCaptureHint" xml:space="preserve"><value>People watching your screen in a call or recording don't see the notch. You still do.</value></data>
   <data name="Settings_HoverDelay" xml:space="preserve"><value>Open on hover after</value></data>
+  <data name="Settings_NotchSize" xml:space="preserve"><value>Closed notch size</value></data>
+  <data name="Settings_NotchSizeHint" xml:space="preserve"><value>Smaller covers less of the screen, like the browser's tabs. The bubble and the notices shrink with it.</value></data>
+  <data name="Settings_ExpandedSize" xml:space="preserve"><value>Open notch size</value></data>
+  <data name="Settings_ExpandedSizeHint" xml:space="preserve"><value>The notch while it's open, with its tabs, and the activities panel beside it.</value></data>
   <data name="Settings_ResponsiveHover" xml:space="preserve"><value>Responsive hover</value></data>
   <data name="Settings_ResponsiveHoverHint" xml:space="preserve"><value>Opens without waiting for the mouse to settle, and closes sooner. Opens more easily by accident.</value></data>
   <data name="Settings_CalmMotion" xml:space="preserve"><value>Calm motion</value></data>

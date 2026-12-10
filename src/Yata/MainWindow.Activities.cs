@@ -180,7 +180,7 @@ public partial class MainWindow
     private const double StripRowHeight = 30;
     private const double StripMoreHeight = 18;
     private const int StripMaxRows = 4;
-    private const double PanelMaxWidth = 300;
+    private const double PanelMaxWidth = 260;
     private const double PanelMinWidth = 200;
     private const double PanelRadius = 16;
     private int _stripRows;
@@ -228,14 +228,14 @@ public partial class MainWindow
     /// Beside the open notch when there's room on the screen (up to 300 wide, at least 200); below its
     /// right end otherwise. The window is centered on the notch, so the room is the same on both sides.
     /// </summary>
-    private void LayoutActivityPanel(double expandedWidth)
+    private void LayoutActivityPanel(double expandedWidth, bool force = false)
     {
         var display = Monitors.Resolve(Settings.Monitor);
-        double scale = NativeMethods.ScaleAt(display.X + display.Width / 2, display.Y);
+        double scale = NativeMethods.ScaleAt(display.X + display.Width / 2, display.Y) * ExpandedScale;
         double room = display.Width / scale / 2 - expandedWidth / 2 - BubbleGap - 2 * Ear - 8;
         bool below = room < PanelMinWidth;
         double width = below ? PanelMaxWidth : Math.Min(PanelMaxWidth, room);
-        if (below == _panelBelow && width == _panelWidth)
+        if (!force && below == _panelBelow && width == _panelWidth)
             return;
         _panelBelow = below;
         _panelWidth = width;

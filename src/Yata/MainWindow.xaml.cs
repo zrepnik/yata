@@ -263,6 +263,7 @@ public partial class MainWindow : Window
         NativeMethods.AddExtendedStyle(hwnd, NativeMethods.WS_EX_TOOLWINDOW | NativeMethods.WS_EX_NOACTIVATE);
         HwndSource.FromHwnd(hwnd)?.AddHook(WndProc);
 
+        ApplyNotchScale(); // Here rather than in the constructor: ShotsDir is set after it.
         PositionWindow();
         UpdateHotkey();
         ApplyCaptureExclusion();
@@ -513,6 +514,44 @@ public partial class MainWindow : Window
 
     private SettingsData Settings => _store.Settings;
 
+    /// <summary>
+    /// How big everything in the window is drawn: the closed notch (Settings → Notch size, with the bubble
+    /// and the notices) and the open one (Settings → Open notch size, with the activities panel) each
+    /// have their own. One scale on the root, so every part keeps its proportions and every feature its
+    /// layout; the code keeps working in the notch's own units, and only the window's size is
+    /// multiplied. While the notch opens or closes, the scale glides between the two with it.
+    /// Screenshots for the site stay at full size.
+    /// </summary>
+    private double CompactScale => ShotsDir != null ? 1 : Math.Clamp(Settings.NotchSizePercent, 50, 100) / 100.0;
+
+    private double ExpandedScale => ShotsDir != null ? 1 : Math.Clamp(Settings.ExpandedSizePercent, 50, 100) / 100.0;
+
+    private readonly ScaleTransform _rootScale = new();
+
+    /// <summary>The scale the window is sized for: the larger of the two while the open notch is (partly) out.</summary>
+    private double FitScale => _expanded || _expand.Value > 0.001 ? Math.Max(CompactScale, ExpandedScale) : CompactScale;
+
+    /// <summary>Follows the opening: the closed notch's scale when shut, the open one's when fully out.</summary>
+    private void ApplyRootScale()
+    {
+        double progress = Math.Clamp(_expand.Value, 0, 1);
+        double scale = CompactScale + (ExpandedScale - CompactScale) * progress;
+        if (Root.LayoutTransform != _rootScale)
+            Root.LayoutTransform = _rootScale;
+        if (_rootScale.ScaleX != scale)
+        {
+            _rootScale.ScaleX = scale;
+            _rootScale.ScaleY = scale;
+        }
+    }
+
+    private void ApplyNotchScale()
+    {
+        ApplyRootScale();
+        LayoutActivityPanel(ExpandedWidth, force: true);
+        FitWindow(allowShrink: true);
+    }
+
     public void OpenSettings()
     {
         SetExpanded(false);
@@ -563,6 +602,7 @@ public partial class MainWindow : Window
 
         ApplyAccent();
         UpdateClock();
+        ApplyNotchScale();
         PositionWindow();
         UpdateHotkey();
         ApplyCaptureExclusion();
@@ -938,8 +978,10 @@ public partial class MainWindow : Window
 
         double width = Math.Max(_width.Value, _width.Target) * overshoot + 2 * Ear + 2 * sideRoom + Math.Max(bubbleRoom, panel.Width);
         double height = Math.Max(Math.Max(_height.Value, _height.Target) * overshoot, Math.Max(_height.Value, _height.Target) + panel.Height) + bottomRoom;
-        width = Math.Ceiling(width / 2) * 2; // Even, so centering doesn't shift the notch by half a pixel.
-        height = Math.Ceiling(height);
+        // The window is in screen units; everything above is in the notch's, before NotchScale.
+        double scale = FitScale;
+        width = Math.Ceiling(width * scale / 2) * 2; // Even, so centering doesn't shift the notch by half a pixel.
+        height = Math.Ceiling(height * scale);
 
         if (!allowShrink)
         {
@@ -1051,6 +1093,7 @@ public partial class MainWindow : Window
         ExpandedView.IsHitTestVisible = progress > 0.7;
         ApplyBubbleFrame(width, compactOpacity);
         ApplyActivityPanelFrame(width, height, progress);
+        ApplyRootScale();
     }
 
     /// <summary>Flat top flush with the screen edge, concave ears, rounded bottom corners.</summary>

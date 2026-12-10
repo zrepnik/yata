@@ -50,6 +50,8 @@ public sealed class StoreData
         // The same limits as the settings window's steppers.
         var s = Settings;
         s.HoverDelayMs = Math.Clamp(s.HoverDelayMs, 0, 1000);
+        s.NotchSizePercent = Math.Clamp(s.NotchSizePercent, 50, 100);
+        s.ExpandedSizePercent = Math.Clamp(s.ExpandedSizePercent, 50, 100);
         s.CalendarReminderMinutes = Math.Clamp(s.CalendarReminderMinutes, 0, 30);
         s.FocusMinutes = Math.Clamp(s.FocusMinutes, 5, 120);
         s.ShortBreakMinutes = Math.Clamp(s.ShortBreakMinutes, 1, 30);
@@ -86,6 +88,10 @@ public sealed class SettingsData
     /// <summary>Screen captures, recordings and screen sharing see through the notch (you still see it).</summary>
     public bool HideFromCapture { get; set; } = true;
     public int HoverDelayMs { get; set; } = 140;
+    /// <summary>How big the notch is drawn, in percent: the notch, its bubble and the activities panel all scale together.</summary>
+    public int NotchSizePercent { get; set; } = 75;
+    /// <summary>How big the open notch is drawn, in percent, with the activities panel beside it.</summary>
+    public int ExpandedSizePercent { get; set; } = 75;
     /// <summary>The notch opens and closes without the spring's overshoot.</summary>
     public bool CalmMotion { get; set; }
     /// <summary>The notch opens without waiting for the mouse to settle, and closes sooner.</summary>
